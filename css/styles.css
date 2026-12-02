@@ -451,6 +451,8 @@ body.show-ar .ar-line[hidden] {
   border: 1px dashed var(--red);
   border-radius: var(--radius);
   background: rgba(255, 51, 85, 0.06);
+  max-height: 40vh;
+  overflow-y: auto;
 }
 
 .speaker-notes[hidden] {
@@ -811,11 +813,6 @@ body.show-notes .speaker-notes[hidden] {
 
 #phishingRetry {
   margin-top: 0.65rem;
-}
-
-.speaker-notes {
-  max-height: 40vh;
-  overflow-y: auto;
 }
 
 /* ---- Password strength ---- */
