@@ -88,23 +88,60 @@
     }
   }
 
-  /* ---------- Navigation ---------- */
+  /* ---------- Navigation (smooth crossfade) ---------- */
+  let transitioning = false;
+
   function goTo(index) {
-    if (index < 0 || index >= TOTAL_SLIDES || index === current) {
+    if (index < 0 || index >= TOTAL_SLIDES || index === current || transitioning) {
       updateChrome();
       return;
     }
-    const prev = slides[current];
-    prev.classList.remove("active");
-    prev.hidden = true;
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prev = slides[current];
+    const next = slides[index];
     current = index;
-    const next = slides[current];
+
+    if (reduceMotion) {
+      prev.classList.remove("active", "is-leaving");
+      prev.hidden = true;
+      next.hidden = false;
+      next.classList.add("active");
+      updateChrome();
+      onSlideEnter(current);
+      return;
+    }
+
+    transitioning = true;
     next.hidden = false;
+    // force reflow so transition runs from rest state
+    void next.offsetWidth;
+    prev.classList.add("is-leaving");
+    prev.classList.remove("active");
     next.classList.add("active");
 
+    const done = () => {
+      prev.classList.remove("is-leaving");
+      prev.hidden = true;
+      transitioning = false;
+      updateChrome();
+      onSlideEnter(current);
+    };
+
+    const onEnd = (e) => {
+      if (e.target !== prev || e.propertyName !== "opacity") return;
+      prev.removeEventListener("transitionend", onEnd);
+      done();
+    };
+    prev.addEventListener("transitionend", onEnd);
+    setTimeout(() => {
+      if (transitioning) {
+        prev.removeEventListener("transitionend", onEnd);
+        done();
+      }
+    }, 900);
+
     updateChrome();
-    onSlideEnter(current);
   }
 
   function updateChrome() {

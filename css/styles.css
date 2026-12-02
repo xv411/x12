@@ -23,7 +23,8 @@
   --font-ar: "Noto Sans Arabic", "Tahoma", sans-serif;
   --shadow-green: 0 0 24px var(--green-glow);
   --shadow-red: 0 0 24px var(--red-glow);
-  --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  --font-lux: "Noto Sans Arabic", "Orbitron", sans-serif;
 }
 
 *,
@@ -233,6 +234,7 @@ body.fullscreen-mode .slide-viewport {
 
 /* ---- Slides ---- */
 .slide-viewport {
+  position: relative;
   min-height: calc(100vh - 180px);
   min-height: calc(100dvh - 180px);
   padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 1rem;
@@ -242,33 +244,126 @@ body.fullscreen-mode .slide-viewport {
 .slide {
   max-width: 1180px;
   margin: 0 auto;
-  animation: slideIn var(--transition) both;
+  opacity: 0;
+  transform: translateY(18px) scale(0.992);
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  transition:
+    opacity var(--transition),
+    transform var(--transition);
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.slide.is-leaving {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.992);
+  position: absolute;
+  z-index: 0;
 }
 
 .slide[hidden] {
   display: none !important;
 }
 
-@keyframes slideIn {
+/* Luxurious opening credits */
+.credits-hero {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 1.35rem 1.35rem;
+  border-radius: calc(var(--radius) + 4px);
+  border: 1px solid rgba(0, 255, 136, 0.28);
+  background:
+    linear-gradient(135deg, rgba(0, 255, 136, 0.08), transparent 55%),
+    linear-gradient(180deg, rgba(255, 51, 85, 0.06), transparent 40%),
+    rgba(8, 16, 12, 0.92);
+  box-shadow:
+    0 0 40px rgba(0, 255, 136, 0.12),
+    inset 0 1px 0 rgba(0, 255, 136, 0.15);
+  animation: creditsReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes creditsReveal {
   from {
     opacity: 0;
-    transform: translateX(28px) scale(0.985);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-.slide.leaving {
-  animation: slideOut 0.3s ease both;
+.credits-kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-@keyframes slideOut {
-  to {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
+.credits-kicker.supervisor {
+  margin-top: 0.35rem;
+  color: var(--red);
+}
+
+.credits-name {
+  margin: 0;
+  font-family: var(--font-lux);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3.2vw, 1.75rem);
+  line-height: 1.35;
+  color: var(--green);
+  text-shadow: 0 0 22px var(--green-glow);
+}
+
+.credits-name-en {
+  margin: 0.15rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.credits-amp {
+  margin: 0.15rem 0 0.55rem;
+  font-family: var(--font-display);
+  color: var(--red);
+  letter-spacing: 0.2em;
+}
+
+.credits-divider {
+  height: 1px;
+  margin: 0.85rem 0 0.95rem;
+  background: linear-gradient(90deg, transparent, var(--green), var(--red), transparent);
+  opacity: 0.55;
+}
+
+.credits-supervisor {
+  margin: 0;
+  font-family: var(--font-lux);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+  color: var(--text);
+  text-shadow: 0 0 18px var(--red-glow);
+}
+
+.credits-supervisor-en {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .slide-grid {
@@ -345,32 +440,8 @@ body.show-ar .ar-line[hidden] {
   display: none;
 }
 
-.meta-block {
-  margin-top: 1.5rem;
-  padding: 1rem 1.15rem;
-  border: 1px solid var(--panel-border);
-  border-left: 3px solid var(--green);
-  background: rgba(0, 255, 136, 0.04);
-  border-radius: var(--radius);
-}
-
-.meta-block p {
-  margin: 0 0 0.4rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.presenters {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.presenters li {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  color: var(--text);
-  margin: 0.25rem 0;
+.intro-grid {
+  align-items: start;
 }
 
 /* ---- Speaker notes ---- */
