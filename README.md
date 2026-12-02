@@ -5,7 +5,7 @@ Cybersecurity presentation site (English only).
 **Prepared by:** Mohammed Al-Durra Waad Ibrahim · Ahmed Saeb Idris  
 **Supervised by:** Dr. Firas Shawkat Hamid
 
-Public static site — no login, no backend. 6 slides ending with Conclusion (no quiz).
+Public static site — no login, no backend. 7 slides; last slide shows student names and “Thank you for listening. Any questions?”
 
 ## Quick local preview
 
