@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%050805'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='%2300ff88'%3E%26%23x1F512;%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -45,10 +45,10 @@
 
   <main id="slide-viewport" class="slide-viewport" tabindex="-1">
     <!-- SLIDE 1: Introduction -->
-    <section class="slide active" data-slide="0" aria-label="Introduction">
+    <section class="slide is-active" data-slide="0" aria-label="Introduction">
       <div class="slide-grid intro-grid">
         <div class="slide-copy">
-          <div class="credits-hero" aria-label="Presentation credits">
+          <div class="credits-hero anim-item" aria-label="Presentation credits">
             <p class="credits-kicker">Prepared by</p>
             <p class="credits-name">Mohammed Al-Durra Waad Ibrahim</p>
             <p class="credits-amp">&amp;</p>
@@ -57,13 +57,13 @@
             <p class="credits-kicker supervisor">Supervised by</p>
             <p class="credits-supervisor">Dr. Firas Shawkat Hamid</p>
           </div>
-          <p class="eyebrow">Slide 1 · Welcome</p>
-          <h1>How Hackers Steal Your Password</h1>
-          <p class="lede">
+          <p class="eyebrow anim-item">Slide 1 · Welcome</p>
+          <h1 class="anim-item">How Hackers Steal Your Password</h1>
+          <p class="lede anim-item">
             Today we learn how hackers steal passwords — and how you can stay safe online.
           </p>
         </div>
-        <div class="slide-visual">
+        <div class="slide-visual anim-item">
           <div class="hacker-stage" aria-hidden="true">
             <div class="code-rain" id="codeRain1"></div>
             <svg class="hacker-svg" viewBox="0 0 280 320" role="img" aria-label="Animated hacker character">
@@ -100,13 +100,13 @@
     </section>
 
     <!-- SLIDE 2: How Hackers Steal Passwords -->
-    <section class="slide" data-slide="1" aria-label="How Hackers Steal Passwords" hidden>
+    <section class="slide" data-slide="1" aria-label="How Hackers Steal Passwords">
       <div class="slide-grid">
         <div class="slide-copy">
-          <p class="eyebrow">Slide 2 · Methods</p>
-          <h2>How Hackers Steal Passwords</h2>
-          <p class="lede">Hackers use many tricks. Here are the most common ones.</p>
-          <ul class="feature-list">
+          <p class="eyebrow anim-item">Slide 2 · Methods</p>
+          <h2 class="anim-item">How Hackers Steal Passwords</h2>
+          <p class="lede anim-item">Hackers use many tricks. Here are the most common ones.</p>
+          <ul class="feature-list anim-item">
             <li>
               <span class="li-icon" aria-hidden="true">01</span>
               <div>
@@ -138,7 +138,7 @@
           </ul>
         </div>
         <div class="slide-visual">
-          <div class="terminal-panel" aria-hidden="true">
+          <div class="terminal-panel anim-item" aria-hidden="true">
             <div class="terminal-header">
               <span></span><span></span><span></span>
               <em>attack_sim.exe</em>
@@ -150,15 +150,15 @@
     </section>
 
     <!-- SLIDE 3: What Is Phishing? + Interactive Demo -->
-    <section class="slide" data-slide="2" aria-label="What Is Phishing" hidden>
+    <section class="slide" data-slide="2" aria-label="What Is Phishing">
       <div class="slide-grid phishing-grid">
         <div class="slide-copy">
-          <p class="eyebrow">Slide 3 · Phishing</p>
-          <h2>What Is Phishing?</h2>
-          <p class="lede">
+          <p class="eyebrow anim-item">Slide 3 · Phishing</p>
+          <h2 class="anim-item">What Is Phishing?</h2>
+          <p class="lede anim-item">
             Phishing is when a hacker pretends to be someone you trust — like a bank or a school — to steal your password.
           </p>
-          <div class="tip-box warn">
+          <div class="tip-box warn anim-item">
             <strong>Warning signs</strong>
             <ul>
               <li>Urgent language: “Act now!”</li>
@@ -169,7 +169,7 @@
           </div>
         </div>
         <div class="slide-visual">
-          <div class="phishing-demo" id="phishingDemo">
+          <div class="phishing-demo anim-item" id="phishingDemo">
             <h3 class="demo-title">Interactive Demo · Try it!</h3>
             <p class="demo-hint">Which email is safe? Click one.</p>
             <div class="email-cards">
@@ -194,12 +194,12 @@
     </section>
 
     <!-- SLIDE 4: Protect Passwords + Strength Checker -->
-    <section class="slide" data-slide="3" aria-label="How Can We Protect Our Passwords" hidden>
+    <section class="slide" data-slide="3" aria-label="How Can We Protect Our Passwords">
       <div class="slide-grid">
         <div class="slide-copy">
-          <p class="eyebrow">Slide 4 · Protection</p>
-          <h2>How Can We Protect Our Passwords?</h2>
-          <ul class="feature-list compact">
+          <p class="eyebrow anim-item">Slide 4 · Protection</p>
+          <h2 class="anim-item">How Can We Protect Our Passwords?</h2>
+          <ul class="feature-list compact anim-item">
             <li>
               <span class="li-icon" aria-hidden="true">01</span>
               <div>
@@ -231,7 +231,7 @@
           </ul>
         </div>
         <div class="slide-visual">
-          <div class="strength-panel" id="strengthPanel">
+          <div class="strength-panel anim-item" id="strengthPanel">
             <h3 class="demo-title">Password Strength Checker</h3>
             <p class="demo-hint">Sample passwords only — never type a real password.</p>
             <label class="sr-only" for="samplePassword">Sample password</label>
@@ -255,13 +255,13 @@
     </section>
 
     <!-- SLIDE 5: Why Cybersecurity Matters -->
-    <section class="slide" data-slide="4" aria-label="Why Is Cybersecurity Important" hidden>
+    <section class="slide" data-slide="4" aria-label="Why Is Cybersecurity Important">
       <div class="slide-grid">
         <div class="slide-copy">
-          <p class="eyebrow">Slide 5 · Why it matters</p>
-          <h2>Why Is Cybersecurity Important?</h2>
-          <p class="lede">Your digital life needs protection — just like your home needs a lock.</p>
-          <div class="stat-row" role="list">
+          <p class="eyebrow anim-item">Slide 5 · Why it matters</p>
+          <h2 class="anim-item">Why Is Cybersecurity Important?</h2>
+          <p class="lede anim-item">Your digital life needs protection — just like your home needs a lock.</p>
+          <div class="stat-row anim-item" role="list">
             <article class="stat" role="listitem">
               <p class="stat-num" data-count="80">0</p>
               <p class="stat-label">% of breaches involve weak or stolen passwords</p>
@@ -277,7 +277,7 @@
           </div>
         </div>
         <div class="slide-visual">
-          <div class="shield-scene" aria-hidden="true">
+          <div class="shield-scene anim-item" aria-hidden="true">
             <svg class="shield-svg" viewBox="0 0 240 280">
               <defs>
                 <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
@@ -296,13 +296,13 @@
     </section>
 
     <!-- SLIDE 6: Conclusion -->
-    <section class="slide" data-slide="5" aria-label="Conclusion" hidden>
+    <section class="slide" data-slide="5" aria-label="Conclusion">
       <div class="slide-grid centered">
         <div class="slide-copy wide">
-          <p class="eyebrow">Slide 6 · Takeaways</p>
-          <h2>Conclusion</h2>
-          <p class="lede">Remember these simple rules:</p>
-          <ol class="takeaways">
+          <p class="eyebrow anim-item">Slide 6 · Takeaways</p>
+          <h2 class="anim-item">Conclusion</h2>
+          <p class="lede anim-item">Remember these simple rules:</p>
+          <ol class="takeaways anim-item">
             <li><strong>Think before you click.</strong></li>
             <li><strong>Use strong, unique passwords + 2FA.</strong></li>
             <li><strong>Never share your real password.</strong></li>
@@ -313,21 +313,21 @@
     </section>
 
     <!-- SLIDE 7: Student names + thank you -->
-    <section class="slide" data-slide="6" aria-label="Thank You" hidden>
+    <section class="slide" data-slide="6" aria-label="Thank You">
       <div class="slide-grid centered">
         <div class="slide-copy wide closing-slide">
-          <p class="eyebrow">Slide 7 · Team</p>
-          <h2>Presented by</h2>
-          <div class="closing-names" aria-label="Student names">
+          <p class="eyebrow anim-item">Slide 7 · Team</p>
+          <h2 class="anim-item">Presented by</h2>
+          <div class="closing-names anim-item" aria-label="Student names">
             <p class="closing-name">Mohammed Al-Durra Waad Ibrahim</p>
             <p class="closing-amp">&amp;</p>
             <p class="closing-name">Ahmed Saeb Idris</p>
           </div>
-          <p class="closing-supervisor-label">Supervised by</p>
-          <p class="closing-supervisor">Dr. Firas Shawkat Hamid</p>
+          <p class="closing-supervisor-label anim-item">Supervised by</p>
+          <p class="closing-supervisor anim-item">Dr. Firas Shawkat Hamid</p>
           <div class="closing-divider" aria-hidden="true"></div>
-          <p class="thanks">Thank you for listening.</p>
-          <p class="thanks-sub">Any questions?</p>
+          <p class="thanks anim-item">Thank you for listening.</p>
+          <p class="thanks-sub anim-item">Any questions?</p>
         </div>
       </div>
     </section>
@@ -344,6 +344,6 @@
     <p class="keys-hint">Keys: ← → navigate · F fullscreen · Esc exit fullscreen</p>
   </footer>
 
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=2" defer></script>
 </body>
 </html>

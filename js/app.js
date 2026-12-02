@@ -23,34 +23,44 @@
   let transitioning = false;
 
   function initMatrix() {
-    if (!matrixBg || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!matrixBg) return;
     const canvas = document.createElement("canvas");
     matrixBg.appendChild(canvas);
     const ctx = canvas.getContext("2d");
-    let w;
-    let h;
-    let cols;
-    let drops;
-    const chars = "01<>#$%&*ABCDEF0123456789";
+    let w = 0;
+    let h = 0;
+    let cols = 0;
+    let drops = [];
+    const chars = "01<>#$%&*ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@";
+    const soft = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      cols = Math.floor(w / 16);
-      drops = Array.from({ length: cols }, () => Math.random() * -40);
+      const gap = soft ? 22 : 16;
+      cols = Math.max(8, Math.floor(w / gap));
+      drops = Array.from({ length: cols }, () => Math.random() * -50);
+      canvas.dataset.gap = String(gap);
     }
 
     function draw() {
-      ctx.fillStyle = "rgba(5, 8, 5, 0.08)";
+      const gap = Number(canvas.dataset.gap) || 16;
+      ctx.fillStyle = soft ? "rgba(5, 8, 5, 0.12)" : "rgba(5, 8, 5, 0.07)";
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#00ff88";
-      ctx.font = "13px Share Tech Mono, monospace";
+
       for (let i = 0; i < drops.length; i++) {
         const ch = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(ch, i * 16, drops[i] * 16);
-        if (drops[i] * 16 > h && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
+        const x = i * gap;
+        const y = drops[i] * gap;
+        const head = Math.random() > 0.92;
+        ctx.fillStyle = head ? "#ffffff" : i % 7 === 0 ? "#ff3355" : "#00ff88";
+        ctx.globalAlpha = head ? 0.95 : 0.55 + Math.random() * 0.35;
+        ctx.font = `${soft ? 12 : 14}px Share Tech Mono, monospace`;
+        ctx.fillText(ch, x, y);
+        if (y > h && Math.random() > (soft ? 0.96 : 0.975)) drops[i] = 0;
+        drops[i] += soft ? 0.65 : 1.05;
       }
+      ctx.globalAlpha = 1;
       requestAnimationFrame(draw);
     }
 
@@ -63,12 +73,19 @@
     const el = document.getElementById("codeRain1");
     if (!el) return;
     const lines = [];
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 16; i++) {
       lines.push(
-        Array.from({ length: 18 }, () => (Math.random() > 0.5 ? "1" : "0")).join("")
+        Array.from({ length: 20 }, () => (Math.random() > 0.5 ? "1" : "0")).join("")
       );
     }
     el.textContent = lines.join("\n");
+  }
+
+  function restartCssAnimation(el) {
+    if (!el) return;
+    el.style.animation = "none";
+    void el.offsetWidth;
+    el.style.animation = "";
   }
 
   function buildDots() {
@@ -84,55 +101,39 @@
     }
   }
 
+  function clearSlideState(slide) {
+    slide.classList.remove("is-active", "is-enter", "is-leave");
+  }
+
   function goTo(index) {
     if (index < 0 || index >= TOTAL_SLIDES || index === current || transitioning) {
       updateChrome();
       return;
     }
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const prev = slides[current];
     const next = slides[index];
     current = index;
-
-    if (reduceMotion) {
-      prev.classList.remove("active", "is-leaving");
-      prev.hidden = true;
-      next.hidden = false;
-      next.classList.add("active");
-      updateChrome();
-      onSlideEnter(current);
-      return;
-    }
-
     transitioning = true;
-    next.hidden = false;
-    void next.offsetWidth;
-    prev.classList.add("is-leaving");
-    prev.classList.remove("active");
-    next.classList.add("active");
 
-    const done = () => {
-      prev.classList.remove("is-leaving");
-      prev.hidden = true;
+    clearSlideState(prev);
+    clearSlideState(next);
+    prev.classList.add("is-leave");
+    next.classList.add("is-enter");
+
+    // Restart staggered item animations on the incoming slide
+    next.querySelectorAll(".anim-item").forEach((item) => restartCssAnimation(item));
+
+    const finish = () => {
+      clearSlideState(prev);
+      clearSlideState(next);
+      next.classList.add("is-active");
       transitioning = false;
       updateChrome();
       onSlideEnter(current);
     };
 
-    const onEnd = (e) => {
-      if (e.target !== prev || e.propertyName !== "opacity") return;
-      prev.removeEventListener("transitionend", onEnd);
-      done();
-    };
-    prev.addEventListener("transitionend", onEnd);
-    setTimeout(() => {
-      if (transitioning) {
-        prev.removeEventListener("transitionend", onEnd);
-        done();
-      }
-    }, 900);
-
+    window.setTimeout(finish, 520);
     updateChrome();
   }
 
@@ -147,8 +148,16 @@
   }
 
   function onSlideEnter(index) {
+    if (index === 0) {
+      restartCssAnimation(document.querySelector(".credits-hero"));
+      restartCssAnimation(document.querySelector(".hacker-svg"));
+      fillCodeRain();
+    }
     if (index === 1) startTerminal();
     if (index === 4) animateStats();
+    if (index === 6) {
+      document.querySelectorAll(".closing-name, .thanks, .thanks-sub").forEach(restartCssAnimation);
+    }
   }
 
   prevBtn.addEventListener("click", () => goTo(current - 1));
@@ -212,7 +221,7 @@
   });
 
   function startTerminal() {
-    if (terminalStarted || !attackTerminal) return;
+    if (!attackTerminal) return;
     terminalStarted = true;
     const lines = [
       { t: "> scan_targets --mode stealth", c: "" },
@@ -238,9 +247,9 @@
         if (j >= text.length) {
           clearInterval(tick);
           i++;
-          setTimeout(typeLine, 280);
+          setTimeout(typeLine, 220);
         }
-      }, 18);
+      }, 16);
     }
     typeLine();
   }
@@ -363,7 +372,12 @@
   });
 
   function animateStats() {
-    if (statsAnimated) return;
+    if (statsAnimated) {
+      document.querySelectorAll(".stat-num").forEach((el) => {
+        el.textContent = String(el.dataset.count || 0);
+      });
+      return;
+    }
     statsAnimated = true;
     document.querySelectorAll(".stat-num").forEach((el) => {
       const target = Number(el.dataset.count) || 0;
@@ -400,12 +414,14 @@
     { passive: true }
   );
 
+  // Init
+  slides.forEach((slide, i) => {
+    slide.classList.remove("is-active", "is-enter", "is-leave", "active");
+    if (i === 0) slide.classList.add("is-active");
+  });
   buildDots();
   updateChrome();
   fillCodeRain();
   initMatrix();
   renderStrength("");
-  slides.forEach((s, i) => {
-    if (i !== 0) s.hidden = true;
-  });
 })();

@@ -78,7 +78,7 @@ body.fullscreen-mode .slide-viewport {
 .matrix-bg canvas {
   width: 100%;
   height: 100%;
-  opacity: 0.35;
+  opacity: 0.55;
 }
 
 .scanlines {
@@ -242,36 +242,101 @@ body.fullscreen-mode .slide-viewport {
 .slide {
   max-width: 1180px;
   margin: 0 auto;
+  display: none;
   opacity: 0;
-  transform: translateY(18px) scale(0.992);
+  transform: translate3d(36px, 0, 0) scale(0.98);
   pointer-events: none;
-  position: absolute;
-  inset-inline: 0;
   width: 100%;
-  max-width: 1180px;
-  margin-inline: auto;
-  transition:
-    opacity var(--transition),
-    transform var(--transition);
+  will-change: opacity, transform;
 }
 
-.slide.active {
+.slide.is-active,
+.slide.is-enter,
+.slide.is-leave {
+  display: block;
+}
+
+.slide.is-active {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
   pointer-events: auto;
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  animation: slideEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.slide.is-leaving {
-  opacity: 0;
-  transform: translateY(-12px) scale(0.992);
+.slide.is-enter {
   position: absolute;
-  z-index: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  z-index: 2;
+  animation: slideEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: auto;
 }
 
-.slide[hidden] {
-  display: none !important;
+.slide.is-leave {
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  z-index: 1;
+  animation: slideLeave 0.45s ease both;
+  pointer-events: none;
+}
+
+@keyframes slideEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes slideLeave {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0) scale(0.985);
+  }
+}
+
+.slide .anim-item {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.slide.is-active .anim-item,
+.slide.is-enter .anim-item {
+  animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide.is-active .anim-item:nth-child(1),
+.slide.is-enter .anim-item:nth-child(1) { animation-delay: 0.05s; }
+.slide.is-active .anim-item:nth-child(2),
+.slide.is-enter .anim-item:nth-child(2) { animation-delay: 0.12s; }
+.slide.is-active .anim-item:nth-child(3),
+.slide.is-enter .anim-item:nth-child(3) { animation-delay: 0.19s; }
+.slide.is-active .anim-item:nth-child(4),
+.slide.is-enter .anim-item:nth-child(4) { animation-delay: 0.26s; }
+.slide.is-active .anim-item:nth-child(5),
+.slide.is-enter .anim-item:nth-child(5) { animation-delay: 0.33s; }
+.slide.is-active .anim-item:nth-child(6),
+.slide.is-enter .anim-item:nth-child(6) { animation-delay: 0.4s; }
+.slide.is-active .anim-item:nth-child(7),
+.slide.is-enter .anim-item:nth-child(7) { animation-delay: 0.47s; }
+.slide.is-active .anim-item:nth-child(8),
+.slide.is-enter .anim-item:nth-child(8) { animation-delay: 0.54s; }
+
+@keyframes riseIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Luxurious opening credits */
@@ -505,8 +570,9 @@ h2 {
   width: min(100%, 280px);
   height: auto;
   filter: drop-shadow(0 0 18px var(--green-glow));
-  animation: floatY 4s ease-in-out infinite;
+  animation: floatY 3.2s ease-in-out infinite;
   z-index: 2;
+  transform-origin: center;
 }
 
 @keyframes floatY {
@@ -1215,12 +1281,15 @@ h2 {
   }
 }
 
+/* Keep presentation motion visible; only slightly soften if OS asks */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .slide.is-active,
+  .slide.is-enter,
+  .slide.is-leave {
+    animation-duration: 0.25s !important;
+  }
+
+  .slide .anim-item {
+    animation-duration: 0.2s !important;
   }
 }
