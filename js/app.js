@@ -1,16 +1,14 @@
 (() => {
   "use strict";
 
-  const TOTAL_SLIDES = 7;
-
   const slides = Array.from(document.querySelectorAll(".slide"));
+  const TOTAL_SLIDES = slides.length;
+
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
   const progressBar = document.getElementById("progressBar");
   const dotsWrap = document.getElementById("dots");
   const fullscreenBtn = document.getElementById("fullscreenBtn");
-  const langToggle = document.getElementById("langToggle");
-  const notesToggle = document.getElementById("notesToggle");
   const attackTerminal = document.getElementById("attackTerminal");
   const phishingFeedback = document.getElementById("phishingFeedback");
   const samplePassword = document.getElementById("samplePassword");
@@ -22,8 +20,8 @@
   let current = 0;
   let terminalStarted = false;
   let statsAnimated = false;
+  let transitioning = false;
 
-  /* ---------- Matrix rain background ---------- */
   function initMatrix() {
     if (!matrixBg || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = document.createElement("canvas");
@@ -33,7 +31,7 @@
     let h;
     let cols;
     let drops;
-    const chars = "01アイウエオカキクケコサシスセソ<>#$%&*ABCDEF";
+    const chars = "01<>#$%&*ABCDEF0123456789";
 
     function resize() {
       w = canvas.width = window.innerWidth;
@@ -61,7 +59,6 @@
     draw();
   }
 
-  /* ---------- Code rain snippet near hacker ---------- */
   function fillCodeRain() {
     const el = document.getElementById("codeRain1");
     if (!el) return;
@@ -74,7 +71,6 @@
     el.textContent = lines.join("\n");
   }
 
-  /* ---------- Dots ---------- */
   function buildDots() {
     dotsWrap.innerHTML = "";
     for (let i = 0; i < TOTAL_SLIDES; i++) {
@@ -87,9 +83,6 @@
       dotsWrap.appendChild(btn);
     }
   }
-
-  /* ---------- Navigation (smooth crossfade) ---------- */
-  let transitioning = false;
 
   function goTo(index) {
     if (index < 0 || index >= TOTAL_SLIDES || index === current || transitioning) {
@@ -114,7 +107,6 @@
 
     transitioning = true;
     next.hidden = false;
-    // force reflow so transition runs from rest state
     void next.offsetWidth;
     prev.classList.add("is-leaving");
     prev.classList.remove("active");
@@ -148,10 +140,7 @@
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === TOTAL_SLIDES - 1;
     nextBtn.textContent = current === TOTAL_SLIDES - 1 ? "End" : "Next →";
-
-    const pct = ((current + 1) / TOTAL_SLIDES) * 100;
-    progressBar.style.width = `${pct}%`;
-
+    progressBar.style.width = `${((current + 1) / TOTAL_SLIDES) * 100}%`;
     Array.from(dotsWrap.children).forEach((dot, i) => {
       dot.setAttribute("aria-selected", i === current ? "true" : "false");
     });
@@ -167,7 +156,6 @@
     if (current < TOTAL_SLIDES - 1) goTo(current + 1);
   });
 
-  /* ---------- Keyboard ---------- */
   document.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA") return;
@@ -199,20 +187,6 @@
           toggleFullscreen();
         }
         break;
-      case "n":
-      case "N":
-        if (!e.metaKey && !e.ctrlKey) {
-          e.preventDefault();
-          toggleNotes();
-        }
-        break;
-      case "l":
-      case "L":
-        if (!e.metaKey && !e.ctrlKey) {
-          e.preventDefault();
-          toggleLang();
-        }
-        break;
       case "Escape":
         if (document.fullscreenElement) document.exitFullscreen();
         break;
@@ -221,7 +195,6 @@
     }
   });
 
-  /* ---------- Fullscreen ---------- */
   function toggleFullscreen() {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(() => {});
@@ -238,21 +211,6 @@
     fullscreenBtn.setAttribute("aria-pressed", on ? "true" : "false");
   });
 
-  /* ---------- Language & notes ---------- */
-  function toggleLang() {
-    const on = document.body.classList.toggle("show-ar");
-    langToggle.setAttribute("aria-pressed", on ? "true" : "false");
-  }
-
-  function toggleNotes() {
-    const on = document.body.classList.toggle("show-notes");
-    notesToggle.setAttribute("aria-pressed", on ? "true" : "false");
-  }
-
-  langToggle.addEventListener("click", toggleLang);
-  notesToggle.addEventListener("click", toggleNotes);
-
-  /* ---------- Attack terminal animation ---------- */
   function startTerminal() {
     if (terminalStarted || !attackTerminal) return;
     terminalStarted = true;
@@ -287,7 +245,6 @@
     typeLine();
   }
 
-  /* ---------- Phishing demo ---------- */
   function resetPhishingDemo() {
     document.querySelectorAll(".email-card").forEach((c) => {
       c.classList.remove("correct", "wrong", "revealed");
@@ -332,7 +289,6 @@
     });
   }
 
-  /* ---------- Password strength (samples only) ---------- */
   function scorePassword(pw) {
     if (!pw) {
       return { score: 0, label: "Select a sample password", color: "#ff3355", tips: [] };
@@ -406,7 +362,6 @@
     renderStrength(samplePassword.value);
   });
 
-  /* ---------- Stats counter ---------- */
   function animateStats() {
     if (statsAnimated) return;
     statsAnimated = true;
@@ -424,188 +379,6 @@
     });
   }
 
-  /* ---------- Quiz ---------- */
-  const quizData = [
-    {
-      q: "What is phishing?",
-      qAr: "ما هو التصيّد الاحتيالي؟",
-      options: [
-        "A strong password tool",
-        "A fake message that steals your info",
-        "A type of antivirus",
-        "A school Wi-Fi network",
-      ],
-      answer: 1,
-      explain: "Phishing pretends to be trusted so you give away secrets.",
-      explainAr: "التصيّد يتظاهر بأنه جهة موثوقة ليسرق معلوماتك.",
-    },
-    {
-      q: "Which password is strongest?",
-      qAr: "أي كلمة مرور الأقوى؟",
-      options: ["123456", "password", "Summer2024", "correct-horse-battery-staple"],
-      answer: 3,
-      explain: "Long passphrases are harder to guess than short common words.",
-      explainAr: "العبارات الطويلة أصعب من الكلمات القصيرة الشائعة.",
-    },
-    {
-      q: "Should you share your real password in a quiz or chat?",
-      qAr: "هل تشارك كلمة مرورك الحقيقية في اختبار أو دردشة؟",
-      options: ["Yes, if a friend asks", "Only by email", "Never", "Only on social media"],
-      answer: 2,
-      explain: "Never share real passwords — use samples for demos only.",
-      explainAr: "لا تشارك كلمات المرور الحقيقية أبداً — استخدم أمثلة فقط.",
-    },
-    {
-      q: "What does 2FA / MFA do?",
-      qAr: "ماذا يفعل التحقق بخطوتين؟",
-      options: [
-        "Deletes your account",
-        "Adds a second check after the password",
-        "Makes Wi-Fi faster",
-        "Hides your photos",
-      ],
-      answer: 1,
-      explain: "Even if a password leaks, the second step can stop the hacker.",
-      explainAr: "حتى لو سُرقت كلمة المرور، الخطوة الثانية قد توقف الهاكر.",
-    },
-    {
-      q: "A bank email says: “Enter your password now or lose money!” What do you do?",
-      qAr: "رسالة بنك تقول: أدخل كلمة مرورك الآن أو ستخسر مالك! ماذا تفعل؟",
-      options: [
-        "Click the link quickly",
-        "Reply with your password",
-        "Ignore it and open the official app/site yourself",
-        "Forward it to everyone",
-      ],
-      answer: 2,
-      explain: "Urgent password requests are a classic phishing trick.",
-      explainAr: "طلب كلمة المرور بأسلوب مستعجل حيلة تصيّد كلاسيكية.",
-    },
-  ];
-
-  let quizIndex = 0;
-  let quizScore = 0;
-  let answered = false;
-
-  const quizQuestion = document.getElementById("quizQuestion");
-  const quizQuestionAr = document.getElementById("quizQuestionAr");
-  const quizOptions = document.getElementById("quizOptions");
-  const quizExplain = document.getElementById("quizExplain");
-  const quizCounter = document.getElementById("quizCounter");
-  const quizScoreEl = document.getElementById("quizScore");
-  const quizPrev = document.getElementById("quizPrev");
-  const quizNext = document.getElementById("quizNext");
-  const quizRestart = document.getElementById("quizRestart");
-  const quizResult = document.getElementById("quizResult");
-  const quizCard = document.getElementById("quizCard");
-  const quizResultTitle = document.getElementById("quizResultTitle");
-  const quizResultText = document.getElementById("quizResultText");
-  const quizResultAr = document.getElementById("quizResultAr");
-
-  const answersGiven = Array(quizData.length).fill(null);
-
-  function renderQuiz() {
-    const item = quizData[quizIndex];
-    answered = answersGiven[quizIndex] !== null;
-    quizCounter.textContent = `Question ${quizIndex + 1} / ${quizData.length}`;
-    quizScoreEl.textContent = `Score: ${quizScore}`;
-    quizQuestion.textContent = item.q;
-    quizQuestionAr.textContent = item.qAr;
-    quizExplain.textContent = "";
-    quizOptions.innerHTML = "";
-    quizResult.hidden = true;
-    quizCard.hidden = false;
-    quizRestart.hidden = true;
-    quizNext.hidden = false;
-    quizPrev.disabled = quizIndex === 0;
-    quizNext.textContent = quizIndex === quizData.length - 1 ? "See results" : "Next question";
-
-    item.options.forEach((opt, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "quiz-option";
-      btn.textContent = opt;
-      if (answersGiven[quizIndex] !== null) {
-        btn.disabled = true;
-        if (i === item.answer) btn.classList.add("correct");
-        if (i === answersGiven[quizIndex] && i !== item.answer) btn.classList.add("wrong");
-        quizExplain.textContent = document.body.classList.contains("show-ar")
-          ? `${item.explain} — ${item.explainAr}`
-          : item.explain;
-      }
-      btn.addEventListener("click", () => selectAnswer(i));
-      quizOptions.appendChild(btn);
-    });
-  }
-
-  function selectAnswer(i) {
-    if (answersGiven[quizIndex] !== null) return;
-    const item = quizData[quizIndex];
-    answersGiven[quizIndex] = i;
-    answered = true;
-    if (i === item.answer) quizScore += 1;
-    quizScoreEl.textContent = `Score: ${quizScore}`;
-    Array.from(quizOptions.children).forEach((btn, idx) => {
-      btn.disabled = true;
-      if (idx === item.answer) btn.classList.add("correct");
-      if (idx === i && i !== item.answer) btn.classList.add("wrong");
-    });
-    quizExplain.textContent = document.body.classList.contains("show-ar")
-      ? `${item.explain} — ${item.explainAr}`
-      : item.explain;
-  }
-
-  function showResults() {
-    quizCard.hidden = true;
-    quizNext.hidden = true;
-    quizRestart.hidden = false;
-    quizResult.hidden = false;
-    const total = quizData.length;
-    quizResultTitle.textContent = `You scored ${quizScore} / ${total}`;
-    let msg;
-    let msgAr;
-    if (quizScore === total) {
-      msg = "Perfect! You are cyber-smart.";
-      msgAr = "ممتاز! أنت واعٍ بالأمن السيبراني.";
-    } else if (quizScore >= 3) {
-      msg = "Good job! Review the phishing tips once more.";
-      msgAr = "أحسنت! راجع نصائح التصيّد مرة أخرى.";
-    } else {
-      msg = "Keep learning — practice makes you safer.";
-      msgAr = "استمر في التعلّم — التمرين يجعلك أكثر أماناً.";
-    }
-    quizResultText.textContent = msg;
-    quizResultAr.textContent = msgAr;
-  }
-
-  quizPrev.addEventListener("click", () => {
-    if (quizIndex > 0) {
-      quizIndex -= 1;
-      renderQuiz();
-    }
-  });
-
-  quizNext.addEventListener("click", () => {
-    if (answersGiven[quizIndex] === null) {
-      quizExplain.textContent = "Please choose an answer first.";
-      return;
-    }
-    if (quizIndex < quizData.length - 1) {
-      quizIndex += 1;
-      renderQuiz();
-    } else {
-      showResults();
-    }
-  });
-
-  quizRestart.addEventListener("click", () => {
-    quizIndex = 0;
-    quizScore = 0;
-    for (let i = 0; i < answersGiven.length; i++) answersGiven[i] = null;
-    renderQuiz();
-  });
-
-  /* ---------- Touch swipe (mobile) ---------- */
   let touchX = null;
   document.getElementById("slide-viewport").addEventListener(
     "touchstart",
@@ -627,13 +400,11 @@
     { passive: true }
   );
 
-  /* ---------- Init ---------- */
   buildDots();
   updateChrome();
   fillCodeRain();
   initMatrix();
   renderStrength("");
-  renderQuiz();
   slides.forEach((s, i) => {
     if (i !== 0) s.hidden = true;
   });

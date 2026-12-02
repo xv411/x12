@@ -1,34 +1,28 @@
 # How Hackers Steal Your Password
 
-Cybersecurity presentation (simple English + Arabic translations).
+Cybersecurity presentation site (English only).
 
-**إعداد:** محمد الدره وعد إبراهيم · أحمد صائب إدريس  
-**بإشراف:** د. فراس شوكت حامد
+**Prepared by:** Mohammed Al-Durra Waad Ibrahim · Ahmed Saeb Idris  
+**Supervised by:** Dr. Firas Shawkat Hamid
 
-Public static site — no login, no backend.
+Public static site — no login, no backend. 6 slides ending with Conclusion (no quiz).
 
 ## Quick local preview
 
 ```bash
-# from the repo root
 python3 -m http.server 8080
 # open http://127.0.0.1:8080
 ```
 
-## Deploy to Vercel (public URL to share)
-
-### Option A — Vercel Dashboard
+## Deploy to Vercel (public URL)
 
 1. Push this repo to GitHub.
 2. Open [https://vercel.com/new](https://vercel.com/new) and sign in with GitHub.
-3. **Import** this repository.
-4. Framework Preset: **Other** (static HTML).
-5. Root Directory: `.`
-6. Build Command: empty · Output Directory: empty / `.`
-7. Click **Deploy**.
-8. Copy the public URL (example: `https://your-project.vercel.app`) and share it.
+3. Import this repository.
+4. Framework: **Other** · Root: `.` · Build empty.
+5. Deploy and share the `*.vercel.app` URL.
 
-### Option B — Vercel CLI
+Or CLI:
 
 ```bash
 npm i -g vercel
@@ -36,26 +30,19 @@ vercel login
 vercel --prod
 ```
 
-No environment variables required.
-
 ## Features
 
-- Opening credits with presenter names + supervisor
-- 7 slides · Next/Previous · keyboard · fullscreen · smooth transitions
-- Interactive phishing demo · sample password checker · quiz
-- Arabic translations + Arabic speaker notes
-- Responsive (phone / tablet / desktop)
+- Opening credits with English names + supervisor
+- 6 slides · Next/Previous · keyboard · fullscreen · smooth transitions
+- Interactive phishing demo · sample password checker
+- Responsive for phones, tablets, and desktop
 
-## Project structure
+## Structure
 
 ```
-index.html      # presentation
-css/styles.css  # theme & layout
-js/app.js       # navigation, demos, quiz
-vercel.json     # static hosting headers
-README.md       # this file
+index.html
+css/styles.css
+js/app.js
+vercel.json
+README.md
 ```
-
-## Safety note
-
-The password checker uses **sample passwords only**. Never enter real credentials.
