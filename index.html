@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How Hackers Steal Your Password — a simple cybersecurity presentation for university English class." />
+  <meta name="theme-color" content="#050805" />
+  <title>How Hackers Steal Your Password</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Share+Tech+Mono&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%050805'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='%2300ff88'%3E%26%23x1F512;%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="matrix-bg" aria-hidden="true" id="matrixBg"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#slide-viewport">Skip to presentation</a>
+
+  <header class="top-bar">
+    <div class="brand-lockup">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="28" height="28">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="#00ff88" stroke-width="2" />
+          <path d="M12 20h16M20 12v16" stroke="#ff3355" stroke-width="2" />
+          <circle cx="20" cy="20" r="5" fill="#00ff88" />
+        </svg>
+      </span>
+      <div>
+        <p class="brand-title">CYBER SECURE</p>
+        <p class="brand-sub">University English Presentation</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn ghost" id="langToggle" aria-pressed="false" title="Toggle Arabic translations">
+        EN / ع
+      </button>
+      <button type="button" class="btn ghost" id="notesToggle" aria-pressed="false" title="Show Arabic speaker notes">
+        Notes
+      </button>
+      <button type="button" class="btn neon" id="fullscreenBtn" title="Fullscreen (F)">
+        Fullscreen
+      </button>
+    </div>
+  </header>
+
+  <div class="progress-wrap" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <main id="slide-viewport" class="slide-viewport" tabindex="-1">
+    <!-- SLIDE 1: Introduction -->
+    <section class="slide active" data-slide="0" aria-label="Introduction">
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="eyebrow">Slide 1 · Welcome</p>
+          <h1>How Hackers Steal Your Password</h1>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>كيف يسرق الهاكرز كلمة مرورك</p>
+          <p class="lede">
+            Today we learn how hackers steal passwords — and how you can stay safe online.
+          </p>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>
+            اليوم نتعلم كيف يسرق الهاكرز كلمات المرور، وكيف نحمي أنفسنا على الإنترنت.
+          </p>
+          <div class="meta-block">
+            <p><strong>Presented by</strong></p>
+            <ul class="presenters">
+              <li>Mohammed Al-Durra Waad Ibrahim</li>
+              <li>Ahmed Saeb Idris</li>
+            </ul>
+          </div>
+          <div class="speaker-notes" lang="ar" dir="rtl" hidden>
+            <h3>ملاحظات المتحدث</h3>
+            <p>رحّب بالجمهور. قل إن العرض بسيط وباللغة الإنجليزية للمبتدئين. اذكر اسميكما. قل إننا سنتعلم طرق سرقة كلمات المرور وكيفية الحماية.</p>
+          </div>
+        </div>
+        <div class="slide-visual">
+          <div class="hacker-stage" aria-hidden="true">
+            <div class="code-rain" id="codeRain1"></div>
+            <svg class="hacker-svg" viewBox="0 0 280 320" role="img" aria-label="Animated hacker character">
+              <defs>
+                <linearGradient id="hoodGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0a1a12"/>
+                  <stop offset="100%" stop-color="#001a0d"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <ellipse cx="140" cy="295" rx="70" ry="12" fill="#00ff88" opacity="0.15"/>
+              <path class="hood" d="M70 120 Q140 40 210 120 L200 220 Q140 250 80 220 Z" fill="url(#hoodGrad)" stroke="#00ff88" stroke-width="2"/>
+              <ellipse class="face" cx="140" cy="145" rx="42" ry="48" fill="#0d1f14" stroke="#00ff88" stroke-width="1.5"/>
+              <g class="eyes" filter="url(#glow)">
+                <ellipse cx="122" cy="140" rx="10" ry="6" fill="#00ff88"/>
+                <ellipse cx="158" cy="140" rx="10" ry="6" fill="#00ff88"/>
+              </g>
+              <rect class="visor" x="105" y="128" width="70" height="28" rx="8" fill="#00ff8844" stroke="#00ff88" stroke-width="1"/>
+              <path d="M100 185 Q140 200 180 185" fill="none" stroke="#ff3355" stroke-width="2" opacity="0.7"/>
+              <path d="M95 220 L110 280 L170 280 L185 220" fill="#0a1510" stroke="#00ff88" stroke-width="1.5"/>
+              <g class="hands">
+                <rect x="55" y="230" width="36" height="22" rx="6" fill="#0d1f14" stroke="#00ff88"/>
+                <rect x="189" y="230" width="36" height="22" rx="6" fill="#0d1f14" stroke="#00ff88"/>
+              </g>
+              <text class="hack-text" x="140" y="265" text-anchor="middle" fill="#00ff88" font-family="Share Tech Mono" font-size="11">ACCESS...</text>
+            </svg>
+            <div class="pulse-ring"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: How Hackers Steal Passwords -->
+    <section class="slide" data-slide="1" aria-label="How Hackers Steal Passwords" hidden>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="eyebrow">Slide 2 · Methods</p>
+          <h2>How Hackers Steal Passwords</h2>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>كيف يسرق الهاكرز كلمات المرور</p>
+          <p class="lede">Hackers use many tricks. Here are the most common ones.</p>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>يستخدم الهاكرز حِيَلاً كثيرة. هذه أشهرها.</p>
+          <ul class="feature-list">
+            <li>
+              <span class="li-icon">🎣</span>
+              <div>
+                <strong>Phishing</strong>
+                <span>Fake emails or websites that look real</span>
+                <span class="ar-line" lang="ar" dir="rtl" hidden>رسائل أو مواقع مزيفة تبدو حقيقية</span>
+              </div>
+            </li>
+            <li>
+              <span class="li-icon">💥</span>
+              <div>
+                <strong>Data breaches</strong>
+                <span>Stolen data from big companies</span>
+                <span class="ar-line" lang="ar" dir="rtl" hidden>بيانات مسروقة من شركات كبيرة</span>
+              </div>
+            </li>
+            <li>
+              <span class="li-icon">⌨️</span>
+              <div>
+                <strong>Keyloggers</strong>
+                <span>Malware that records what you type</span>
+                <span class="ar-line" lang="ar" dir="rtl" hidden>برامج خبيثة تسجّل ما تكتبه</span>
+              </div>
+            </li>
+            <li>
+              <span class="li-icon">🔄</span>
+              <div>
+                <strong>Credential stuffing</strong>
+                <span>Reusing leaked passwords on other sites</span>
+                <span class="ar-line" lang="ar" dir="rtl" hidden>إعادة استخدام كلمات مرور مسروقة في مواقع أخرى</span>
+              </div>
+            </li>
+          </ul>
+          <div class="speaker-notes" lang="ar" dir="rtl" hidden>
+            <h3>ملاحظات المتحدث</h3>
+            <p>اشرح كل طريقة بجملة واحدة. قل إن التصيّد (Phishing) هو الأشهر. أكّد أن الهاكرز يستهدفون الجميع، وليس فقط الخبراء.</p>
+          </div>
+        </div>
+        <div class="slide-visual">
+          <div class="terminal-panel" aria-hidden="true">
+            <div class="terminal-header">
+              <span></span><span></span><span></span>
+              <em>attack_sim.exe</em>
+            </div>
+            <pre class="terminal-body" id="attackTerminal"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: What Is Phishing? + Interactive Demo -->
+    <section class="slide" data-slide="2" aria-label="What Is Phishing" hidden>
+      <div class="slide-grid phishing-grid">
+        <div class="slide-copy">
+          <p class="eyebrow">Slide 3 · Phishing</p>
+          <h2>What Is Phishing?</h2>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>ما هو التصيّد الاحتيالي؟</p>
+          <p class="lede">
+            Phishing is when a hacker pretends to be someone you trust — like a bank or a school — to steal your password.
+          </p>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>
+            التصيّد هو عندما يتظاهر الهاكر بأنه جهة موثوقة — مثل بنك أو جامعة — ليسرق كلمة مرورك.
+          </p>
+          <div class="tip-box warn">
+            <strong>Warning signs</strong>
+            <ul>
+              <li>Urgent language: “Act now!”</li>
+              <li>Strange links or sender addresses</li>
+              <li>Spelling mistakes</li>
+              <li>Asking for your password</li>
+            </ul>
+            <p class="ar-line" lang="ar" dir="rtl" hidden>علامات الخطر: لغة مستعجلة، روابط غريبة، أخطاء إملائية، طلب كلمة المرور.</p>
+          </div>
+          <div class="speaker-notes" lang="ar" dir="rtl" hidden>
+            <h3>ملاحظات المتحدث</h3>
+            <p>اشرح معنى Phishing. اطلب من الطلاب تجربة العرض التفاعلي: الرسالة المزيفة مقابل الرسالة الحقيقية. قل: لا تضغط روابط غريبة أبداً.</p>
+          </div>
+        </div>
+        <div class="slide-visual">
+          <div class="phishing-demo" id="phishingDemo">
+            <h3 class="demo-title">Interactive Demo · Try it!</h3>
+            <p class="demo-hint">Which email is safe? Click one.</p>
+            <p class="ar-line demo-hint" lang="ar" dir="rtl" hidden>أي رسالة آمنة؟ اضغط على واحدة.</p>
+            <div class="email-cards">
+              <button type="button" class="email-card" data-safe="false" aria-label="Fake phishing email">
+                <div class="email-from">From: security@bank-securlty.com</div>
+                <div class="email-subject">URGENT: Your account will close in 1 hour!</div>
+                <div class="email-body">Click here NOW to confirm your password: <span class="fake-link">http://bank-login-verify.xyz</span></div>
+                <span class="email-tag bad">Suspicious</span>
+              </button>
+              <button type="button" class="email-card" data-safe="true" aria-label="Real safe email">
+                <div class="email-from">From: noreply@yourbank.com</div>
+                <div class="email-subject">Your monthly statement is ready</div>
+                <div class="email-body">Open the official app or website. We will never ask for your password by email.</div>
+                <span class="email-tag good">Looks safer</span>
+              </button>
+            </div>
+            <p class="demo-feedback" id="phishingFeedback" role="status" aria-live="polite"></p>
+            <button type="button" class="btn ghost" id="phishingRetry" hidden>Try again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Protect Passwords + Strength Checker -->
+    <section class="slide" data-slide="3" aria-label="How Can We Protect Our Passwords" hidden>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="eyebrow">Slide 4 · Protection</p>
+          <h2>How Can We Protect Our Passwords?</h2>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>كيف نحمي كلمات المرور؟</p>
+          <ul class="feature-list compact">
+            <li><span class="li-icon">🔐</span><div><strong>Use long, unique passwords</strong><span>Different password for each site</span><span class="ar-line" lang="ar" dir="rtl" hidden>كلمة مرور طويلة ومختلفة لكل موقع</span></div></li>
+            <li><span class="li-icon">📱</span><div><strong>Turn on 2FA / MFA</strong><span>A second step after the password</span><span class="ar-line" lang="ar" dir="rtl" hidden>فعّل التحقق بخطوتين</span></div></li>
+            <li><span class="li-icon">🧰</span><div><strong>Use a password manager</strong><span>It remembers strong passwords for you</span><span class="ar-line" lang="ar" dir="rtl" hidden>استخدم مدير كلمات مرور</span></div></li>
+            <li><span class="li-icon">🚫</span><div><strong>Never share your password</strong><span>Not by email, chat, or phone</span><span class="ar-line" lang="ar" dir="rtl" hidden>لا تشارك كلمة مرورك أبداً</span></div></li>
+          </ul>
+          <div class="speaker-notes" lang="ar" dir="rtl" hidden>
+            <h3>ملاحظات المتحدث</h3>
+            <p>ركّز على أربع نصائح. جرّب أداة قوة كلمة المرور أمام الصف باستخدام أمثلة جاهزة فقط — لا تطلب كلمات مرور حقيقية من الطلاب.</p>
+          </div>
+        </div>
+        <div class="slide-visual">
+          <div class="strength-panel" id="strengthPanel">
+            <h3 class="demo-title">Password Strength Checker</h3>
+            <p class="demo-hint">Sample passwords only — never type a real password.</p>
+            <p class="ar-line demo-hint" lang="ar" dir="rtl" hidden>أمثلة فقط — لا تكتب كلمة مرور حقيقية.</p>
+            <label class="sr-only" for="samplePassword">Sample password</label>
+            <input type="text" id="samplePassword" class="pw-input" placeholder="Choose a sample below…" autocomplete="off" spellcheck="false" />
+            <div class="sample-chips" id="sampleChips">
+              <button type="button" data-sample="123456">123456</button>
+              <button type="button" data-sample="password">password</button>
+              <button type="button" data-sample="Summer2024">Summer2024</button>
+              <button type="button" data-sample="Tr0ub4dor&amp;3">Tr0ub4dor&amp;3</button>
+              <button type="button" data-sample="correct-horse-battery-staple">correct-horse-battery-staple</button>
+              <button type="button" data-sample="Xk9!mQ2#vL7$pR4w">Xk9!mQ2#vL7$pR4w</button>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="meter-fill" id="meterFill"></div>
+            </div>
+            <p class="strength-label" id="strengthLabel" role="status" aria-live="polite">Select a sample password</p>
+            <ul class="strength-tips" id="strengthTips"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Why Cybersecurity Matters -->
+    <section class="slide" data-slide="4" aria-label="Why Is Cybersecurity Important" hidden>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="eyebrow">Slide 5 · Why it matters</p>
+          <h2>Why Is Cybersecurity Important?</h2>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>لماذا الأمن السيبراني مهم؟</p>
+          <p class="lede">Your digital life needs protection — just like your home needs a lock.</p>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>حياتك الرقمية تحتاج حماية — مثلما يحتاج منزلك قفلاً.</p>
+          <div class="stat-row" role="list">
+            <article class="stat" role="listitem">
+              <p class="stat-num" data-count="80">0</p>
+              <p class="stat-label">% of breaches involve weak or stolen passwords</p>
+              <p class="ar-line" lang="ar" dir="rtl" hidden>٪ من الاختراقات مرتبطة بكلمات مرور ضعيفة أو مسروقة</p>
+            </article>
+            <article class="stat" role="listitem">
+              <p class="stat-num" data-count="1">0</p>
+              <p class="stat-label">stolen password can open many accounts</p>
+              <p class="ar-line" lang="ar" dir="rtl" hidden>كلمة مرور واحدة مسروقة قد تفتح حسابات كثيرة</p>
+            </article>
+            <article class="stat" role="listitem">
+              <p class="stat-num accent" data-count="24">0</p>
+              <p class="stat-label">/7 — hackers do not sleep</p>
+              <p class="ar-line" lang="ar" dir="rtl" hidden>٪ /٧ — الهاكرز لا ينامون</p>
+            </article>
+          </div>
+          <div class="speaker-notes" lang="ar" dir="rtl" hidden>
+            <h3>ملاحظات المتحدث</h3>
+            <p>اربط الفكرة بحياة الطلاب: الجامعة، البريد، وسائل التواصل، الحساب البنكي. قل إن الحماية مسؤولية الجميع.</p>
+          </div>
+        </div>
+        <div class="slide-visual">
+          <div class="shield-scene" aria-hidden="true">
+            <svg class="shield-svg" viewBox="0 0 240 280">
+              <defs>
+                <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00ff88"/>
+                  <stop offset="100%" stop-color="#003322"/>
+                </linearGradient>
+              </defs>
+              <path class="shield-body" d="M120 20 L200 55 L200 140 Q200 210 120 250 Q40 210 40 140 L40 55 Z" fill="url(#shieldGrad)" opacity="0.25" stroke="#00ff88" stroke-width="3"/>
+              <path d="M95 140 L115 160 L155 110" fill="none" stroke="#00ff88" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="check-mark"/>
+              <circle class="orbit" cx="120" cy="140" r="90" fill="none" stroke="#ff335555" stroke-width="1" stroke-dasharray="6 10"/>
+            </svg>
+            <p class="shield-caption">Protect · Detect · Respond</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Conclusion -->
+    <section class="slide" data-slide="5" aria-label="Conclusion" hidden>
+      <div class="slide-grid centered">
+        <div class="slide-copy wide">
+          <p class="eyebrow">Slide 6 · Takeaways</p>
+          <h2>Conclusion</h2>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>الخاتمة</p>
+          <p class="lede">Remember these simple rules:</p>
+          <ol class="takeaways">
+            <li>
+              <strong>Think before you click.</strong>
+              <span class="ar-line" lang="ar" dir="rtl" hidden>فكّر قبل أن تضغط.</span>
+            </li>
+            <li>
+              <strong>Use strong, unique passwords + 2FA.</strong>
+              <span class="ar-line" lang="ar" dir="rtl" hidden>استخدم كلمات مرور قوية ومختلفة مع التحقق بخطوتين.</span>
+            </li>
+            <li>
+              <strong>Never share your real password.</strong>
+              <span class="ar-line" lang="ar" dir="rtl" hidden>لا تشارك كلمة مرورك الحقيقية أبداً.</span>
+            </li>
+            <li>
+              <strong>Cybersecurity protects your future.</strong>
+              <span class="ar-line" lang="ar" dir="rtl" hidden>الأمن السيبراني يحمي مستقبلك.</span>
+            </li>
+          </ol>
+          <p class="thanks">Thank you! Questions?</p>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>شكراً لكم! هل لديكم أسئلة؟</p>
+          <div class="speaker-notes" lang="ar" dir="rtl" hidden>
+            <h3>ملاحظات المتحدث</h3>
+            <p>لخّص النقاط الأربع بسرعة. اشكر الحضور والمعلّم. ادعُ للأسئلة، ثم انتقل للاختبار التفاعلي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Interactive Quiz -->
+    <section class="slide" data-slide="6" aria-label="Interactive Quiz" hidden>
+      <div class="slide-grid centered">
+        <div class="slide-copy wide">
+          <p class="eyebrow">Slide 7 · Check your knowledge</p>
+          <h2>Interactive Quiz</h2>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>اختبار تفاعلي</p>
+          <p class="lede">Answer 5 short questions. Tap an option to check.</p>
+          <p class="ar-line" lang="ar" dir="rtl" hidden>أجب عن 5 أسئلة قصيرة. اضغط على خيار للتحقق.</p>
+
+          <div class="quiz" id="quiz">
+            <div class="quiz-progress">
+              <span id="quizCounter">Question 1 / 5</span>
+              <span id="quizScore">Score: 0</span>
+            </div>
+            <div class="quiz-card" id="quizCard">
+              <p class="quiz-q" id="quizQuestion"></p>
+              <p class="ar-line quiz-q-ar" id="quizQuestionAr" lang="ar" dir="rtl" hidden></p>
+              <div class="quiz-options" id="quizOptions"></div>
+              <p class="quiz-explain" id="quizExplain" role="status" aria-live="polite"></p>
+            </div>
+            <div class="quiz-nav">
+              <button type="button" class="btn ghost" id="quizPrev" disabled>Previous</button>
+              <button type="button" class="btn neon" id="quizNext">Next question</button>
+              <button type="button" class="btn neon" id="quizRestart" hidden>Restart quiz</button>
+            </div>
+            <div class="quiz-result" id="quizResult" hidden>
+              <h3 id="quizResultTitle"></h3>
+              <p id="quizResultText"></p>
+              <p class="ar-line" id="quizResultAr" lang="ar" dir="rtl" hidden></p>
+            </div>
+          </div>
+
+          <div class="speaker-notes" lang="ar" dir="rtl" hidden>
+            <h3>ملاحظات المتحدث</h3>
+            <p>اجعل الطلاب يشاركون في الإجابات. اشرح الجواب الصحيح بجملة قصيرة. في النهاية اعرض النتيجة وشجّع الجميع.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Slide navigation">
+    <button type="button" class="btn ghost" id="prevBtn" disabled>← Previous</button>
+    <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+    <button type="button" class="btn neon" id="nextBtn">Next →</button>
+  </nav>
+
+  <footer class="site-footer">
+    <p>Mohammed Al-Durra Waad Ibrahim · Ahmed Saeb Idris · University English · Cybersecurity</p>
+    <p class="keys-hint">Keys: ← → navigate · F fullscreen · N notes · L language · Esc exit fullscreen</p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
